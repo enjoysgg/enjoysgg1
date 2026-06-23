@@ -1,0 +1,286 @@
+# YH.CRYSTAL 首頁規格交接文件
+
+## 專案目標
+
+本專案為 `YH.CRYSTAL` 天然水晶品牌首頁切版，視覺方向參考 Fruition Mine 官網：
+
+- https://www.fruition-mine.com/
+
+目前頁面重點是建立接近該類型電商首頁的靜態前端版型，使用 Bootstrap 5，包含首頁輪播、商品展示、活動橫幅、門市資訊與 footer。
+
+## 技術架構
+
+- HTML：單頁靜態頁面 `index.html`
+- CSS：主要樣式寫在 `index.html` 的 `<style>` 區塊中
+- Framework：Bootstrap 5
+- Bootstrap CSS：`css/bootstrap.min.css`
+- Bootstrap JS：`js/bootstrap.bundle.min.js`
+- 不使用建置工具
+- 不需要啟動 dev server，直接用瀏覽器開啟 `index.html` 即可
+
+## 目前檔案結構
+
+```text
+website/
+├─ index.html
+├─ SPEC.md
+├─ FireShot Capture 001.png
+├─ css/
+│  └─ bootstrap.min.css
+├─ js/
+│  └─ bootstrap.bundle.min.js
+└─ images/
+```
+
+## 頁面區塊
+
+### 1. 公告列
+
+位置：頁面最上方。
+
+目前文案：
+
+```text
+加入會員送50元購物金｜每週三/四/五 20:30 IG直播
+```
+
+樣式方向：
+
+- 紅色背景
+- 白色小字
+- 置中顯示
+
+### 2. Header / Navigation
+
+位置：公告列下方，使用 Bootstrap navbar。
+
+品牌：
+
+```text
+YH.CRYSTAL
+- MINE -
+```
+
+導覽項目：
+
+- 最新商品
+- 所有商品
+- 晶礦飾品
+- 原礦擺件
+- 淨化商品
+- 果石小百科
+- 海外購物專區
+- 關於果石
+
+部分項目有 Bootstrap dropdown。
+
+### 3. 首頁輪播
+
+使用 Bootstrap Carousel，ID：
+
+```html
+homeCarousel
+```
+
+目前共 3 張 slide：
+
+1. Live Streaming 主視覺
+2. 會員募集中 / New Collection
+3. Natural Crystals 文字主視覺
+
+注意：
+
+- 前兩張目前使用 Fruition Mine 官網圖片 URL 作為背景圖，因此需要網路才會顯示。
+- 第三張為 CSS 深色背景，不依賴外部圖片。
+- 若後續有正式 Banner 圖，建議放入 `images/`，再把 inline `background-image` 改成本機路徑。
+
+### 4. 果石精選 Prime Goods
+
+商品數量：8 個。
+
+目前商品資料：
+
+- 藍線石手鍊
+- 納米比亞彼得石切片
+- 莫桑比克黑碧璽
+- 紐約赫基蒙閃靈鑽項鍊
+- 紐約赫基蒙閃靈鑽 單環手鍊
+- 辛巴威超七水晶原礦
+- 剛果菠蘿黃水晶原礦
+- 尼泊爾喜馬拉雅白水晶原礦
+
+商品圖片目前使用 `FireShot Capture 001.png` 做 CSS background-position 裁切。
+
+後續建議：
+
+- 替換為獨立商品圖片
+- 圖片放在 `images/products/`
+- 使用 `<img>` 或維持 `.product-shot` 背景圖皆可
+
+### 5. 活動橫幅
+
+目前文案：
+
+```text
+手串單品滿3000即 贈 飾品收納袋乙個
+```
+
+樣式：
+
+- 淡粉色背景
+- 中央圓形「贈」標籤
+- 置中窄版
+
+### 6. 最新商品 New Collection
+
+商品數量：8 個。
+
+目前商品資料：
+
+- 黑金銀鈦手鍊
+- 沙弗萊手鍊
+- 藍針水晶手鍊
+- 精品紫黃晶手鍊
+- 高階紫黃晶手鍊
+- 中階紫黃晶手鍊
+- 冰淇淋碧璽手鍊
+- 白水晶手鍊
+
+圖片目前同樣使用截圖裁切。
+
+### 7. 原礦擺件
+
+商品數量：3 個。
+
+目前商品資料：
+
+- 義大利骸骨水晶
+- 尼泊爾喜馬拉雅白水晶原礦
+- 辛巴威超七水晶原礦
+
+下方有 carousel dots 風格的靜態頁碼點與「查看更多」按鈕。
+
+### 8. 挑選指南
+
+目前 4 個分類：
+
+- 事業與招財
+- 感情與人際關係
+- 避邪與防禦
+- 放鬆與療癒
+
+圖像目前使用文字符號：
+
+- ☾
+- ♡
+- ◉
+- ✦
+
+後續若要更接近 Fruition Mine，可改成圖片或 SVG icon。
+
+### 9. 門市資訊
+
+目前內容：
+
+```text
+YH.CRYSTAL 門市
+地址 台北市大安區泰順街2巷4號
+電話 +886-2-23620258
+營業時間
+平日 13:00 – 20:00
+週末及國定假日 12:00 – 19:00
+```
+
+旁邊地圖區目前使用 `FireShot Capture 001.png` 裁切作為示意背景。
+
+後續建議：
+
+- 可改成 Google Maps iframe
+- 或放正式地圖截圖於 `images/store-map.jpg`
+
+### 10. 品牌形象與 Footer
+
+包含：
+
+- 門市空間照片示意區
+- 山景品牌文案區
+- 深紅色 footer
+- 付款方式示意
+
+目前形象圖也是從 `FireShot Capture 001.png` 裁切。
+
+## CSS 命名重點
+
+主要 class：
+
+- `.topbar`
+- `.site-header`
+- `.brand`
+- `.hero-wrap`
+- `.hero-slide`
+- `.product-card`
+- `.product-shot`
+- `.promo-band`
+- `.guide-card`
+- `.store-row`
+- `.store-info`
+- `.map-panel`
+- `.store-photo`
+- `.mountain`
+- `.site-footer`
+
+商品圖片裁切 class：
+
+- `.p1` 到 `.p8`
+
+這些 class 使用 CSS 變數：
+
+```css
+--shot-size
+--shot-pos
+```
+
+用於調整 `FireShot Capture 001.png` 的裁切位置。
+
+## 外部依賴
+
+目前外部圖片：
+
+```html
+https://shoplineimg.com/63a2cdbda0b6530069b5183c/6a1f924bd6f716e52e4804e0/750x.webp?source_format=jpg
+https://shoplineimg.com/63a2cdbda0b6530069b5183c/6a2788218f5259c9df74dcd3/750x.webp?source_format=jpg
+```
+
+這兩張用在首頁輪播前兩張。
+
+風險：
+
+- 需要網路
+- 對方網站若改圖或移除圖片，本地頁面會破圖
+
+建議：
+
+- 下載或替換為自有 Banner 圖
+- 放在 `images/banners/`
+- 改成相對路徑，例如：
+
+```css
+background-image: url("images/banners/banner-1.jpg");
+```
+
+## 後續優先事項
+
+1. 替換所有從截圖裁切的商品圖為正式商品圖片。
+2. 替換輪播外部圖片為品牌自有圖片。
+3. 將 inline CSS 拆成 `css/style.css`。
+4. 將商品資料整理為可維護格式，例如 JSON 或後端資料。
+5. 補上真實商品連結與購物車互動。
+6. 若要正式上線，需確認所有圖片授權與品牌文案。
+
+## 開發注意事項
+
+- 目前頁面為純靜態 HTML。
+- Bootstrap dropdown 與 carousel 需要 `js/bootstrap.bundle.min.js`。
+- 不要刪除 `FireShot Capture 001.png`，目前多個區塊仍依賴它作為示意圖片。
+- 若要移除截圖依賴，需同步替換 `.product-shot`、`.map-panel`、`.store-photo`、`.mountain` 的背景設定。
+- 響應式樣式已在 `@media` 中處理基本手機版，但正式上線前仍建議用手機與桌機實測。
